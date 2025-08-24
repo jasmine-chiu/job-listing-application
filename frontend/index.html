@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>LurkForWork</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- You can add your styles and scripts here -->
+  <link rel="stylesheet" type="text/css" media="screen" href="styles/global.css" />
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+</head>
+<body>
+  <!-- This is an example app structure, you can modify this as much as you choose --> 
+  <header>
+		<div id="header-container">
+			<div>
+				<h1 id="site-title">lurkforwork.com</h1>
+			</div>
+			<div>
+				<button id="your-profile-btn">login<br>or<br>sign in</button>
+			</div>
+		</div>
+  </header>
+    <main role="main">
+      <!-- app goes here --> 
+			<!-- login -->
+			<div id="page-login" class="page-container hide">
+				<div class="interact-container">
+					<form id="login-form">
+						<div class="form-element">
+							<h2 class="login-text">Login</h2>
+						</div>
+						<div class="input-container">
+							<input type="text" class="detail-input" id="login-email" name="username"placeholder="Email"/>
+						</div>
+						<div class="input-container">
+							<input type="text" class="detail-input" id="login-password" name="password" placeholder="Password"/>
+						</div>
+					</form>
+					<div class="submit-button">
+						<button class="submit-btn" id="sign-in-btn">Sign in</button>
+					</div>
+					<div class="redirect">
+						<p class="redirect-text"><i>Not a user? Register <button class="text-btn" id="register-here-btn"><i>here</i></button></i></p>
+					</div>
+				</div>
+			</div> 
+			<!-- register -->
+			<div id="page-register" class="page-container hide">
+				<div class="interact-container">
+					<form id="register-form">
+						<div class="form-element">
+							<h2 class="register-text">Register</h2>
+						</div>
+						<div class="input-container">
+							<input type="text" class="detail-input" id="register-email" name="email" placeholder="Email"/>
+						</div>
+						<div class="input-container">
+							<input type="text" class="detail-input" id="register-name" name="name" placeholder="Name"/>
+						</div>
+						<div class="input-container">
+							<input type="text" class="detail-input" id="register-password" name="password" placeholder="Password"/>
+						</div>
+						<div class="input-container">
+							<input type="text" class="detail-input" id="confirm-password" name="cpassword" placeholder="Confirm Password"/>
+						</div>
+					</form>
+					<div class="submit-button">
+						<button class="submit-btn" id="register-btn">Register</button>
+					</div>
+					<div class="redirect">
+						<p class="redirect-text"><i>Already have an account? Login <button class="text-btn" id="login-here-btn"><i>here</i></button></i></p>
+					</div>
+				</div>
+			</div>
+			<!-- error popup based on Bootstrap Modal -->
+			<div class="modal fade" id="error-popup" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="modal-title">Error!</h3>
+								<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+						</div>
+						<div class="modal-body">
+							<span>Passwords do not match, please try again.</span>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="close-btn" data-bs-dismiss="modal">Close</button>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- error popup based on Bootstrap Modal -->
+			<div class="modal fade" id="input-error-popup" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="modal-title">Error!</h3>
+								<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+						</div>
+						<div class="modal-body">
+							<span>Please have valid inputs for at least one field to save changes.</span>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="close-btn" data-bs-dismiss="modal">Close</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- feed stub -->
+			<div id="page-feed" class="hide page-container">
+				<div id="blank-feed" class="scroll-container">
+				</div>
+				<div class="logout-footer">
+					<button id="logout-btn" class="footer-btn">Logout</button>
+					<button id="job-btn" class="footer-btn">Add Job</button>
+				</div>
+			</div>
+
+			<!-- post template -->
+			<div id="post-template" class="container-fluid feed-container">
+				<div class="post-container">
+					<div class="post-header">
+						<b><p class="c-username">user's name</p></b>
+						<p id="post-time" class="post-time">when was it posted</p>
+					</div>
+					<div class="post-content">
+						<div class="post-img">
+							<img class="post-img-ref" src="url" alt="job post"/>
+						</div>
+						<div id="post-desc"class="post-desc">
+							<b><p id="job-title" class="job-title">job title</p></b>
+
+							<div class="job-start-text">
+								<div>
+									Start date:
+								</div>
+								<div>
+									<p id="job-start" class="job-start">job start</p>
+								</div>
+							</div>
+
+							<i><p id="job-desc" class="job-desc">job desc</p></i>
+						</div>
+					</div>
+
+					<div class="post-footer">
+						<div class="post-interact like-interact">
+							<button id="like-btn" class="post-btn like-btn not-liked">like</button>
+							<button id="view-likes-btn" class="stat-btn view-likes-btn">num</button>
+						</div>
+						<div class="post-interact comm-interact">
+							<button id="comm-btn" class="post-btn comm-btn">comment</button>
+							<button id="view-comms-btn" class="stat-btn view-comms-btn">num</button>
+						</div>
+						<div class="post-interact">
+							<button id="watch-btn" class="post-btn watch-btn">watch</button>
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+			<!-- likes modal -->
+			<div id="likes-template" class="modal" tabindex="-1">
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="modal-title">Liked by</h5>
+							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+						</div>
+						<div class="modal-body liked-list">
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- comments modal -->
+			<div id="comms-template" class="modal" tabindex="-1">
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="modal-title">Comments</h5>
+							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+						</div>
+						<div class="modal-body comment-list">
+						</div>
+						<div class="modal-input row-12">
+							<textarea id="comment-box" class="w-100 h-20 comment-box" type="text" placeholder="Write a comment..."></textarea>
+						</div>
+						<div class="modal-footer">
+        			<button type="button" id="send-comm-btn" class="btn btn-secondary send-comm-btn" data-dismiss="modal">Comment</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- liked by template -->
+			<div id="liked-by-template">
+				<b class="c-username">user</b><span class="like-text"> liked this post</span>
+			</div>
+			<!-- comment template -->
+			<div id="comment-template">
+				<b class="c-username">user</b><span class="commented"> commented</span><br>
+				<i><p class="comment-text">insert text</p></i>
+			</div>
+			
+			<!-- example profile -->
+			<div id="page-profile-x" class="page-container hide">
+				<div id="profile-section" class="container-fluid">
+
+					<div class="user-summary">
+						<div class="user-icon">
+							<img class="profile-pic" src="https://cdn.wikimg.net/en/zeldawiki/images/thumb/f/fc/EoW_Link_Render.png/640px-EoW_Link_Render.png" placeholder="" alt="user profile picture"/>
+						</div>
+						<div class="user-details">
+							<h3 id="profile-user-name" class="profile-user-detail profile-user-name">userName</h3>
+							<p id="profile-user-id" class="profile-user-detail profile-user-id">id</p>
+							<p id="profile-user-email" class="profile-user-detail profile-user-email">email</p><br>
+							<button id="profile-watch-user-btn" class="profile-watch-user-btn watch-btn">watch user</button>
+							<button id="profile-watched-by-btn" class="profile-watched-by-btn watch-btn">num watchers</button>
+							<!-- needs to create a popup -->
+						</div>
+					</div>
+				</div>
+				<div id="profile-job-feed" class="container-fluid">
+					<div class="profile-jobs-header container-fluid">
+						<h3 class="users-jobs-title">user's jobs:</h3>
+						<div id="users-job-list" class="scroll container">
+							<!-- insert posts heree -->
+						</div>
+					</div>
+				</div>
+			</div>		
+
+			<!-- profile stub -->
+			<div id="page-profile" class="hide page-container">
+				<div id="blank-profile" class="scroll-container container-fluid">
+					<!-- insert here -->
+				</div>
+				<div class="logout-footer">
+					<button id="logout-btn" class="footer-btn">Logout</button>
+					<button id="job-btn" class="footer-btn">Add Job</button>
+				</div>
+			</div>
+
+			<!-- profile template -->
+			<div id="profile-template" class="page-container inactive">
+				<div id="profile-section" class="container-fluid">
+					<div class="user-summary">
+						<div class="user-icon">
+							<img class="profile-pic" src="https://cdn.wikimg.net/en/zeldawiki/images/thumb/f/fc/EoW_Link_Render.png/640px-EoW_Link_Render.png" placeholder=""/>
+						</div>
+						<div class="user-details">
+							<h3 id="profile-user-name" class="profile-user-detail profile-user-name">userName</h3>
+							<p id="profile-user-id" class="profile-user-detail profile-user-id">id</p>
+							<p id="profile-user-email" class="profile-user-detail profile-user-email">email</p><br>
+							<button id="profile-watch-user-btn" class="profile-watch-user-btn watch-btn">watch user</button>
+							<button id="profile-watched-by-btn" class="profile-watched-by-btn watch-btn">[  ] watchers</button>
+							<!-- needs to create a popup -->
+						</div>
+					</div>
+				</div>
+				<div id="profile-job-feed" class="container-fluid">
+					<div class="profile-jobs-header container-fluid">
+						<h3 class="users-jobs-title">user's jobs:</h3>
+						<div id="users-job-list" class="scroll container">
+							<!-- insert posts heree -->
+						</div>
+
+					</div>
+				</div>
+			</div>		
+
+			<!-- watched by template -->
+			<div id="watch-template" class="modal" tabindex="-1">
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="modal-title">Users watching</h5>
+							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+						</div>
+						<div class="modal-body watch-list">
+							<!--  -->
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- watch insert -->
+			<div id="watch-insert">
+				<b id="c-username" class="c-username">user</b><span class="like-text"> is watching</span>
+			</div>
+
+			<!-- watch now modal -->
+			<div id="watch-form-template" class="modal" tabindex="-1">
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="modal-title">watch now !</h5>
+							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+						</div>
+						<div id="watch-body" class="modal-body watch-body h-4">
+							<input type="text" class="email-input" placeholder="Email">
+						</div>
+						<div class="modal-footer">
+        			<button type="button" id="watch-now-btn" class="btn btn-secondary watch-now-btn" data-dismiss="modal">start watching ...</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- update profile modal -->
+			<div id="update" class="modal" tabindex="-1">
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="modal-title">update YOUR details</h5>
+							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+						</div>
+						<div id="watch-body" class="modal-body watch-body h-6">
+							<input type="text" class="email-input wanna-watch" placeholder="email">
+							<input type="text" class="password-input wanna-watch" placeholder="password">
+							<input type="text" class="name-input wanna-watch" placeholder="name">
+							<input type="file" class="image-upload wanna-watch" placeholder="upload here">
+						</div>
+						<div class="modal-footer">
+        			<button type="button" id="save-changes-btn" class="btn btn-secondary save-changes-btn" data-dismiss="modal">save changes.</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- create post modal -->
+			<div id="create-job-popup" class="modal" tabindex="-1">
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="modal-title">create a job</h5>
+							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+						</div>
+						<div id="watch-body" class="modal-body watch-body h-6">
+							<input type="text" id="job-post-title" placeholder="title"><br>
+							<input type="date" id="job-post-date" placeholder="DD/MM/YY">
+							<input type="file" id="job-post-img" placeholder="image" alt="post image">
+							<input type="text" id="job-post-desc" placeholder="description">
+						</div>
+						<div class="modal-footer">
+        			<button type="button" id="save-changes-btn" class="btn btn-secondary save-changes-btn" data-dismiss="modal">post</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+
+
+    </main>
+  <footer>
+    <p id="footer-text">lurkforwork.com | &copy; written by jas!</p>
+  </footer>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
